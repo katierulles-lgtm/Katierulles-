@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Yourulles Connect Sand — $30 per jar</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body class="product-page">
+    <header class="header product-header">
+      <a class="brand" href="./index.html" aria-label="Yourulles home">
+        <span class="brand-name">Yourulles</span>
+        <span class="brand-sub"><b>✦</b> Sensory Help <b>✦</b></span>
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="./index.html">Home</a>
+        <a href="./index.html#explore">Explore Support</a>
+        <a class="active" href="./my-own-connect.html" aria-current="page">Connect Sand</a>
+        <a href="./index.html#comfort-profile">Comfort Profile</a>
+        <a href="./index.html#safe-circle">Safe Circle</a>
+        <a href="./index.html#contact">Contact</a>
+      </nav>
+      <a class="support-button product-support" href="./index.html#comfort-profile"><span>♥</span> Get Support</a>
+      <button class="menu-button" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+    </header>
+
+    <main>
+      <section class="sand-hero" aria-labelledby="sand-title">
+        <div class="sand-copy">
+          <span class="connect-kicker">HANDMADE WITH LOVE</span>
+          <h1 id="sand-title">Yourulles<br /><span>Connect Sand</span></h1>
+          <p>A colorful sensory play mix for hands-on exploring, scooping, and making little worlds of your own.</p>
+          <div class="sand-price"><strong>$30</strong><span>per jar</span></div>
+          <a class="primary-button sand-order" href="mailto:katierulles@gmail.com?subject=Yourulles%20Connect%20Sand%20order">Ask about ordering <b>→</b></a>
+          <p class="sand-note">Handmade • All natural ingredients • Labeled for use with kids</p>
+        </div>
+
+        <div class="sand-art" role="img" aria-label="Illustrated jar of pink and pastel Yourulles Connect Sand">
+          <div class="sand-sparkle sparkle-one">✦</div>
+          <div class="sand-sparkle sparkle-two">★</div>
+          <div class="sand-jar">
+            <div class="sand-lid"></div>
+            <div class="sand-jar-glass">
+              <div class="sand-grains"></div>
+              <div class="sand-label">
+                <span>YOURULLES</span>
+                <strong>Connect<br />Sand</strong>
+                <small>HANDMADE WITH LOVE</small>
+              </div>
+            </div>
+          </div>
+          <span class="sand-art-caption">A little color. A lot of sensory joy.</span>
+        </div>
+      </section>
+
+      <section class="sand-details" id="ingredients" aria-labelledby="ingredients-title">
+        <div class="section-heading">
+          <span>✦</span>
+          <p>A sensory play favorite</p>
+          <h2 id="ingredients-title">Made with care</h2>
+        </div>
+        <div class="sand-ingredients">
+          <p>A simple mix of:</p>
+          <ul>
+            <li>Epsom salts</li>
+            <li>Tapioca flour</li>
+            <li>Cornstarch</li>
+            <li>Olive oil</li>
+            <li>Coconut oil</li>
+            <li>Natural vanilla extract</li>
+            <li>Natural food coloring</li>
+          </ul>
+        </div>
+        <p class="sand-safety">For supervised play. Not for eating. Please check the ingredient list for sensitivities before use.</p>
+      </section>
+
+      <section class="connect-cta">
+        <span class="welcome-heart left">♡</span>
+        <div>
+          <h2><b>♥</b> Made by hand, with love.</h2>
+          <p>Interested in a jar? Get in touch and ask about Yourulles Connect Sand.</p>
+        </div>
+        <span class="welcome-heart right">♡</span>
+      </section>
+    </main>
+
+    <footer class="contact">
+      <h2>Get in touch</h2>
+      <p>Questions or ideas? We’d love to hear from you.</p>
+      <a class="contact-link" href="mailto:katierulles@gmail.com">katierulles@gmail.com</a>
+    </footer>
+    <script>
+      const menuButton = document.querySelector(".menu-button");
+      const header = document.querySelector(".product-header");
+      menuButton.addEventListener("click", () => {
+        const isOpen = header.classList.toggle("menu-open");
+        menuButton.setAttribute("aria-expanded", String(isOpen));
+      });
+    </script>
+  </body>
+</html>
