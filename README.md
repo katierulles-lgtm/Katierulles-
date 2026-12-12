@@ -22,3 +22,4 @@ or paid service. GitHub Pages is configured to deploy from the `main` branch roo
 The published site is available at
 `https://katierulles-lgtm.github.io/Katierulles-/`. The Contact section links to
 `katierulles@gmail.com`.
+no change 
