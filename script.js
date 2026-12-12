@@ -1,4 +1,4 @@
-const homeSections = [...document.querySelectorAll(".hero, .features, .welcome")];
+const homeSections = [...document.querySelectorAll(".hero, .features, .client-checkin, .comfort-profile, .comfort, .safe-circle, .welcome, .contact")];
 const appSection = document.querySelector(".sparkle-app");
 const navLinks = [...document.querySelectorAll("[data-page]")];
 
@@ -22,7 +22,94 @@ navLinks.forEach((link) => {
   });
 });
 
-document.querySelector("[data-page-target]").addEventListener("click", () => showPage("app"));
+document.querySelectorAll("[data-page-target]").forEach((button) => {
+  button.addEventListener("click", () => showPage("app"));
+});
+
+document.querySelector("#clientCheckinForm").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const answers = new FormData(form);
+  const result = document.querySelector("#checkinResult");
+  const helpToday = answers.get("helpToday").trim();
+
+  result.replaceChildren();
+  const title = document.createElement("strong");
+  title.textContent = "Thanks for checking in.";
+  const summary = document.createElement("p");
+  summary.textContent = `Mobility: ${answers.get("mobility")}. Help needed: ${answers.get("help")}.${helpToday ? ` You’d like: ${helpToday}` : ""}`;
+  const reminder = document.createElement("p");
+  reminder.textContent = "You can share this with someone you trust if you would like support.";
+  result.append(title, summary, reminder);
+  result.hidden = false;
+});
+
+const profileForm = document.querySelector("#comfortProfileForm");
+const profileStatus = document.querySelector("#profileStatus");
+const profileStorageKey = "yourulles-comfort-profile";
+
+try {
+  const savedProfile = localStorage.getItem(profileStorageKey);
+  if (savedProfile) {
+    const profile = JSON.parse(savedProfile);
+    Object.entries(profile).forEach(([name, value]) => {
+      const field = profileForm.elements.namedItem(name);
+      if (field instanceof HTMLTextAreaElement && typeof value === "string") {
+        field.value = value;
+      }
+    });
+  }
+} catch {
+  profileStatus.textContent = "We couldn’t load the saved profile from this browser.";
+}
+
+profileForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const profile = Object.fromEntries(new FormData(profileForm).entries());
+  try {
+    localStorage.setItem(profileStorageKey, JSON.stringify(profile));
+    profileStatus.textContent = "Your comfort profile is saved in this browser.";
+  } catch {
+    profileStatus.textContent = "We couldn’t save your profile in this browser. You can still use the details on this page.";
+  }
+});
+
+document.querySelector("#clearProfileButton").addEventListener("click", () => {
+  profileForm.reset();
+  try {
+    localStorage.removeItem(profileStorageKey);
+    profileStatus.textContent = "Your saved comfort profile has been cleared.";
+  } catch {
+    profileStatus.textContent = "We couldn’t clear saved data in this browser. Please check your browser’s site storage settings.";
+  }
+});
+
+document.querySelector("#caregiverDailyForm").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const answers = new FormData(event.currentTarget);
+  const helpedToday = answers.get("helpedToday").trim();
+  const result = document.querySelector("#dailyResult");
+  result.replaceChildren();
+
+  const title = document.createElement("strong");
+  title.textContent = "Thank you for taking a moment to reflect.";
+  const summary = document.createElement("p");
+  summary.textContent = `Today felt: ${answers.get("dayFeeling")}. Support: ${answers.get("supportGiven")}.${helpedToday ? ` What helped: ${helpedToday}` : ""}`;
+  result.append(title, summary);
+  result.hidden = false;
+});
+
+const nubbyReplies = {
+  overwhelmed: "That sounds like a lot. If you can, find a quieter spot, lower the noise, and take your time. You don’t have to do everything at once.",
+  help: "It’s okay to ask for help. You could show someone you trust this page or point to one thing you need right now.",
+  okay: "I’m glad things feel okay right now. You can save this moment, or come back whenever you need a little support."
+};
+
+document.querySelectorAll("[data-nubby-reply]").forEach((button) => {
+  button.addEventListener("click", () => {
+    document.querySelector("#nubbyReply").textContent = nubbyReplies[button.dataset.nubbyReply];
+  });
+});
 
 document.querySelectorAll(".tank-levels button").forEach((button) => {
   button.addEventListener("click", () => {
@@ -46,13 +133,15 @@ modal.className = "tool-modal";
 modal.innerHTML = '<div class="tool-modal-card"><button class="modal-close" aria-label="Close">×</button><span class="modal-spark">✦</span><h2></h2><p></p><button class="modal-action">Try it now</button></div>';
 document.body.appendChild(modal);
 
-function openModal(title, text) {
+function openModal(title, text, actionLabel = "Try it now") {
   modal.querySelector("h2").textContent = title;
   modal.querySelector("p").textContent = text;
+  modal.querySelector(".modal-action").textContent = actionLabel;
   modal.classList.add("open");
 }
 
 modal.querySelector(".modal-close").addEventListener("click", () => modal.classList.remove("open"));
+modal.querySelector(".modal-action").addEventListener("click", () => modal.classList.remove("open"));
 modal.addEventListener("click", (event) => {
   if (event.target === modal) modal.classList.remove("open");
 });
@@ -63,6 +152,20 @@ document.querySelectorAll(".tool-card").forEach((card) => {
   });
 });
 
+document.querySelectorAll(".comfort-link").forEach((button) => {
+  button.addEventListener("click", () => {
+    openModal(button.dataset.toolTitle, button.dataset.toolText, "Got it");
+  });
+});
+
+document.querySelector("#caregiverButton").addEventListener("click", () => {
+  openModal(
+    "Caregiver Calm Guide",
+    "Start by noticing: Are they seeking quiet, help, movement, or connection? Ask one simple yes/no question, reduce noise and extra instructions, keep choices small, and give plenty of time. You do not need to fix everything—your calm presence matters.",
+    "Use this guide"
+  );
+});
+
 document.querySelector("#helpCard").addEventListener("click", () => {
   openModal("Help Me Be Understood", "I may be overwhelmed. Please give me quiet, space, and time.");
 });
@@ -70,6 +173,26 @@ document.querySelector("#helpCard").addEventListener("click", () => {
 const logoButton = document.querySelector("#changeLogoButton");
 const logoUpload = document.querySelector("#logoUpload");
 const sparkleLogo = document.querySelector(".sparkle-logo");
+const menuButton = document.querySelector(".menu-button");
+const header = document.querySelector(".header");
+
+menuButton.addEventListener("click", () => {
+  const isOpen = header.classList.toggle("menu-open");
+  menuButton.setAttribute("aria-expanded", String(isOpen));
+});
+
+document.querySelectorAll(".nav a").forEach((link) => {
+  link.addEventListener("click", () => {
+    header.classList.remove("menu-open");
+    menuButton.setAttribute("aria-expanded", "false");
+    if (!link.dataset.page && link.hash) {
+      if (appSection.hidden === false) showPage("home");
+      window.setTimeout(() => {
+        document.querySelector(link.hash)?.scrollIntoView({ behavior: "smooth" });
+      }, 40);
+    }
+  });
+});
 
 logoButton.addEventListener("click", () => logoUpload.click());
 

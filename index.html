@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Yourulles — Sensory Help &amp; Magic</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
@@ -18,12 +19,14 @@
       <nav class="nav" aria-label="Main navigation">
         <a class="active" href="#" data-page="home">Home</a>
         <a href="#" data-page="app">Explore Support</a>
-        <a href="#">Sensory Tools</a>
-        <a href="#">About</a>
+        <a href="#client-checkin">Client Check-in</a>
+        <a href="#comfort">Sensory Tools</a>
+        <a href="#safe-circle">Safe Circle</a>
+        <a href="#about">About</a>
         <a href="#contact">Contact</a>
       </nav>
-      <button class="support-button"><span>♥</span> Get Support</button>
-      <button class="menu-button" aria-label="Open menu"><span></span><span></span></button>
+      <button class="support-button" data-page-target="app"><span>♥</span> Get Support</button>
+      <button class="menu-button" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
     </header>
 
     <main>
@@ -33,7 +36,7 @@
           <p>Explore simple sensory tools, calming ideas,<br />and everyday support—at your own pace.</p>
           <div class="hero-actions">
             <button class="primary-button" data-page-target="app">Explore Support <b>→</b></button>
-            <a href="#">How it works</a>
+            <a href="#comfort">How it works</a>
           </div>
         </div>
 
@@ -88,7 +91,241 @@
         </article>
       </section>
 
-      <section class="welcome">
+      <section class="client-checkin" id="client-checkin" aria-labelledby="checkin-title">
+        <div class="checkin-intro">
+          <span class="safe-kicker">A MOMENT TO CHECK IN</span>
+          <h2 id="checkin-title">How can I support you today?</h2>
+          <p>Answer what you can. You can skip anything that does not feel right.</p>
+        </div>
+        <form class="checkin-form" id="clientCheckinForm">
+          <fieldset class="checkin-question">
+            <legend>How mobile have you been today?</legend>
+            <div class="checkin-options">
+              <label><input type="radio" name="mobility" value="About the same as usual" required /><span>About the same as usual</span></label>
+              <label><input type="radio" name="mobility" value="A little less than usual" /><span>A little less than usual</span></label>
+              <label><input type="radio" name="mobility" value="Much less, or I need support" /><span>Much less, or I need support</span></label>
+              <label><input type="radio" name="mobility" value="Prefer not to say" /><span>Prefer not to say</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="checkin-question">
+            <legend>Do you need any kind of help?</legend>
+            <div class="checkin-options checkin-options-short">
+              <label><input type="radio" name="help" value="Yes" required /><span>Yes</span></label>
+              <label><input type="radio" name="help" value="Not right now" /><span>Not right now</span></label>
+              <label><input type="radio" name="help" value="I’m not sure" /><span>I’m not sure</span></label>
+            </div>
+          </fieldset>
+
+          <div class="checkin-question checkin-text-question">
+            <label for="helpToday">What can I do to help you today?</label>
+            <textarea id="helpToday" name="helpToday" rows="3" placeholder="You can write, use speech-to-text, or leave this blank."></textarea>
+          </div>
+
+          <div class="checkin-submit-row">
+            <button type="submit" class="checkin-submit">Save my check-in <span aria-hidden="true">→</span></button>
+            <small>Your answers stay on this page and are not sent or saved.</small>
+          </div>
+          <div class="checkin-result" id="checkinResult" role="status" aria-live="polite" hidden></div>
+        </form>
+      </section>
+
+      <section class="comfort-profile" id="comfort-profile" aria-labelledby="profile-title">
+        <div class="section-heading">
+          <span>♡</span>
+          <p>Personalize your support</p>
+          <h2 id="profile-title">My comfort profile</h2>
+        </div>
+        <p class="profile-intro">Share preferences that can help someone support you. Every answer is optional.</p>
+        <form class="profile-form" id="comfortProfileForm">
+          <div class="profile-fields">
+            <label>Favorite foods
+              <textarea name="favoriteFoods" rows="2" placeholder="Foods I enjoy"></textarea>
+            </label>
+            <label>Foods I don’t like
+              <textarea name="leastFavoriteFoods" rows="2" placeholder="Foods I’d rather avoid"></textarea>
+            </label>
+            <label>Things I like to touch
+              <textarea name="likeToTouch" rows="2" placeholder="Textures or objects that feel nice"></textarea>
+            </label>
+            <label>Things I don’t like to touch
+              <textarea name="dislikeToTouch" rows="2" placeholder="Things I prefer not to touch"></textarea>
+            </label>
+            <label>Textures that feel uncomfortable to me
+              <textarea name="uncomfortableTextures" rows="2" placeholder="For example: scratchy, sticky, or rough"></textarea>
+            </label>
+            <label>My safe places
+              <textarea name="safePlaces" rows="2" placeholder="Places where I feel comfortable and safe"></textarea>
+            </label>
+          </div>
+          <div class="profile-actions">
+            <button type="submit" class="checkin-submit">Save my profile <span aria-hidden="true">→</span></button>
+            <button type="button" class="clear-profile" id="clearProfileButton">Clear saved profile</button>
+            <small>Saved only in this browser on this device. Be mindful on shared devices.</small>
+          </div>
+          <p class="profile-status" id="profileStatus" role="status" aria-live="polite"></p>
+        </form>
+
+        <section class="caregiver-daily" aria-labelledby="daily-title">
+          <div class="daily-heading">
+            <span class="safe-kicker">A GENTLE MOMENT FOR YOU, TOO</span>
+            <h3 id="daily-title">Caregiver daily check-in</h3>
+            <p>A few small questions can help you notice what support felt helpful today.</p>
+          </div>
+          <form id="caregiverDailyForm" class="daily-form">
+            <fieldset class="checkin-question">
+              <legend>How did today feel for the person you support?</legend>
+              <div class="checkin-options checkin-options-short">
+                <label><input type="radio" name="dayFeeling" value="Mostly settled" required /><span>Mostly settled</span></label>
+                <label><input type="radio" name="dayFeeling" value="A mix of moments" /><span>A mix of moments</span></label>
+                <label><input type="radio" name="dayFeeling" value="A challenging day" /><span>A challenging day</span></label>
+                <label><input type="radio" name="dayFeeling" value="Not sure" /><span>Not sure</span></label>
+              </div>
+            </fieldset>
+            <fieldset class="checkin-question">
+              <legend>Did they get the support they needed?</legend>
+              <div class="checkin-options checkin-options-short">
+                <label><input type="radio" name="supportGiven" value="Yes" required /><span>Yes</span></label>
+                <label><input type="radio" name="supportGiven" value="Some of it" /><span>Some of it</span></label>
+                <label><input type="radio" name="supportGiven" value="Not yet" /><span>Not yet</span></label>
+              </div>
+            </fieldset>
+            <div class="checkin-question checkin-text-question">
+              <label for="helpedToday">What seemed to help today?</label>
+              <textarea id="helpedToday" name="helpedToday" rows="2" placeholder="Optional—small things count."></textarea>
+            </div>
+            <div class="checkin-submit-row">
+              <button type="submit" class="checkin-submit">Finish today’s check-in <span aria-hidden="true">→</span></button>
+              <small>This reflection stays on this page and isn’t saved.</small>
+            </div>
+            <div class="checkin-result" id="dailyResult" role="status" aria-live="polite" hidden></div>
+          </form>
+        </section>
+
+        <section class="nubby-card" aria-labelledby="nubby-title">
+          <div class="nubby-art">
+            <svg viewBox="0 0 360 220" role="img" aria-labelledby="nubby-svg-title">
+              <title id="nubby-svg-title">Nubby, a friendly blue caterpillar with purple spots</title>
+              <path d="M37 183c54 9 217 10 286-3" fill="none" stroke="#a9c77b" stroke-width="8" stroke-linecap="round"/>
+              <path d="M59 166 48 185m44-20-10 23m65-20-7 21m53-22-3 23m50-30 4 25" stroke="#267db5" stroke-width="8" stroke-linecap="round"/>
+              <ellipse cx="76" cy="142" rx="43" ry="38" fill="#58b9f4" stroke="#2579b6" stroke-width="5"/>
+              <ellipse cx="139" cy="148" rx="43" ry="39" fill="#55b5ef" stroke="#2579b6" stroke-width="5"/>
+              <ellipse cx="205" cy="148" rx="45" ry="40" fill="#54b8f1" stroke="#2579b6" stroke-width="5"/>
+              <circle cx="266" cy="117" r="52" fill="#55b9f3" stroke="#2579b6" stroke-width="5"/>
+              <circle cx="64" cy="133" r="11" fill="#9a68d2"/><circle cx="91" cy="156" r="9" fill="#9a68d2"/>
+              <circle cx="128" cy="138" r="11" fill="#9a68d2"/><circle cx="151" cy="160" r="9" fill="#9a68d2"/>
+              <circle cx="194" cy="135" r="11" fill="#9a68d2"/><circle cx="216" cy="158" r="9" fill="#9a68d2"/>
+              <path d="m248 66 3-24m32 25 12-20" stroke="#2579b6" stroke-width="5" stroke-linecap="round"/>
+              <circle cx="251" cy="39" r="7" fill="#9a68d2"/><circle cx="296" cy="39" r="7" fill="#9a68d2"/>
+              <ellipse cx="249" cy="109" rx="13" ry="17" fill="#fff"/><ellipse cx="284" cy="107" rx="13" ry="17" fill="#fff"/>
+              <circle cx="253" cy="113" r="7" fill="#283453"/><circle cx="281" cy="111" r="7" fill="#283453"/>
+              <circle cx="229" cy="132" r="9" fill="#f49ab6" opacity=".8"/><circle cx="301" cy="131" r="9" fill="#f49ab6" opacity=".8"/>
+              <path d="M258 139q9 7 17-1" fill="none" stroke="#2579b6" stroke-width="4" stroke-linecap="round"/>
+              <path d="M225 165q-12 11-22 8" fill="none" stroke="#2579b6" stroke-width="6" stroke-linecap="round"/>
+              <path d="M28 119c8-17 17-17 24 0m260 38c10-15 17-14 23 0" fill="none" stroke="#72a969" stroke-width="5" stroke-linecap="round"/>
+              <circle cx="26" cy="109" r="6" fill="#f5a759"/><circle cx="316" cy="183" r="6" fill="#e987ac"/>
+            </svg>
+          </div>
+          <div class="nubby-content">
+            <span class="safe-kicker">YOUR SENSORY BUDDY</span>
+            <h3 id="nubby-title">Hi, I’m Nubby! <span>✦</span></h3>
+            <p>I’m here to offer a gentle prompt. What would help right now?</p>
+            <div class="nubby-choices" role="group" aria-label="Choose what to tell Nubby">
+              <button type="button" data-nubby-reply="overwhelmed">I feel overwhelmed</button>
+              <button type="button" data-nubby-reply="help">I need help</button>
+              <button type="button" data-nubby-reply="okay">I feel okay</button>
+            </div>
+            <p class="nubby-reply" id="nubbyReply" role="status" aria-live="polite">Choose a prompt and Nubby will share a gentle idea.</p>
+            <small class="nubby-note">Demo buddy with built-in replies—not connected to a live AI. Your choices stay on this page.</small>
+          </div>
+        </section>
+      </section>
+
+      <section class="comfort" id="comfort" aria-labelledby="comfort-title">
+        <div class="section-heading">
+          <span>✦</span>
+          <p>Pick only what feels right</p>
+          <h2 id="comfort-title">A softer next step</h2>
+        </div>
+        <div class="comfort-grid">
+          <article class="comfort-card">
+            <div class="comfort-art quiet-art" aria-hidden="true">
+              <span class="quiet-cloud"></span>
+              <span class="quiet-ear">◡</span>
+              <span class="quiet-stars">✦</span>
+            </div>
+            <div class="comfort-card-copy">
+              <span class="comfort-kicker">FOR OVERWHELM</span>
+              <h3>Make the space quieter</h3>
+              <p>Try low light, less noise, headphones, or a simple no-need-to-talk plan.</p>
+              <button class="comfort-link" data-tool-title="Make the space quieter" data-tool-text="Dim the lights, reduce background noise, and give yourself permission to pause. What is one quiet change you can make now?">Try a quiet reset <b>→</b></button>
+            </div>
+          </article>
+
+          <article class="comfort-card">
+            <div class="comfort-art movement-art" aria-hidden="true">
+              <span class="movement-ring ring-one"></span>
+              <span class="movement-ring ring-two"></span>
+              <span class="movement-spark">✦</span>
+            </div>
+            <div class="comfort-card-copy">
+              <span class="comfort-kicker">FOR RESTLESSNESS</span>
+              <h3>Move at your pace</h3>
+              <p>Stretch, sway, press, rock, or take one unhurried lap around the room.</p>
+              <button class="comfort-link" data-tool-title="Move at your pace" data-tool-text="Choose one small movement that feels comfortable: a slow stretch, gentle sway, or steady press against a pillow.">Choose gentle movement <b>→</b></button>
+            </div>
+          </article>
+
+          <article class="comfort-card">
+            <div class="comfort-art words-art" aria-hidden="true">
+              <span class="word-bubble bubble-one">quiet<br />please</span>
+              <span class="word-bubble bubble-two">I need<br />help</span>
+              <span class="word-heart">♥</span>
+            </div>
+            <div class="comfort-card-copy">
+              <span class="comfort-kicker">FOR COMMUNICATION</span>
+              <h3>Use words that fit</h3>
+              <p>Point, type, use pictures, or show one of our ready-to-use calm phrases.</p>
+              <button class="comfort-link" data-tool-title="Use words that fit" data-tool-text="You do not need to explain everything. Try: 'I need quiet,' 'Please give me space,' or 'I am not ready to speak.'">Open calm phrases <b>→</b></button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="safe-circle" id="safe-circle" aria-labelledby="safe-circle-title">
+        <div class="safe-circle-copy">
+          <span class="safe-kicker">YOU CAN CHOOSE</span>
+          <h2 id="safe-circle-title">Your safe people &amp; places</h2>
+          <p>Make a small circle for moments when you need quiet, help, or someone you trust nearby.</p>
+          <button class="caregiver-button" id="caregiverButton">
+            <span aria-hidden="true">♡</span>
+            <strong>I’m a caregiver</strong>
+            <small>Get gentle support for helping someone regulate</small>
+            <b>→</b>
+          </button>
+        </div>
+
+        <div class="safe-circle-list" aria-label="Examples of safe places and safe people">
+          <div class="safe-column">
+            <h3><span>⌂</span> Safe places</h3>
+            <ul>
+              <li><b>01</b><span>A quiet bedroom or sensory corner</span></li>
+              <li><b>02</b><span>A familiar classroom calm space</span></li>
+              <li><b>03</b><span>The family car or a peaceful park</span></li>
+            </ul>
+          </div>
+          <div class="safe-column">
+            <h3><span>♥</span> Safe people</h3>
+            <ul>
+              <li><b>A</b><span>A trusted parent or caregiver</span></li>
+              <li><b>B</b><span>A teacher or support worker</span></li>
+              <li><b>C</b><span>A friend who listens and does not rush</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="welcome" id="about">
         <span class="welcome-heart left">♡</span>
         <div>
           <h2><b>♥</b> You’re welcome here.</h2>
