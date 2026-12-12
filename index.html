@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Yourulles — Sensory Help &amp; Magic</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="header">
+      <a class="brand" href="#" aria-label="Yourulles home">
+        <span class="brand-name">Yourulles</span>
+        <span class="brand-sub"><b>✦</b> Sensory Help <b>✦</b></span>
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <a class="active" href="#" data-page="home">Home</a>
+        <a href="#" data-page="app">Explore Support</a>
+        <a href="#">Sensory Tools</a>
+        <a href="#">About</a>
+        <a href="#">Contact</a>
+      </nav>
+      <button class="support-button"><span>♥</span> Get Support</button>
+      <button class="menu-button" aria-label="Open menu"><span></span><span></span></button>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <h1>A little more comfort.<br /><span>A lot more understanding.</span></h1>
+          <p>Explore simple sensory tools, calming ideas,<br />and everyday support—at your own pace.</p>
+          <div class="hero-actions">
+            <button class="primary-button" data-page-target="app">Explore Support <b>→</b></button>
+            <a href="#">How it works</a>
+          </div>
+        </div>
+
+        <div class="hero-art" aria-label="A cozy sensory playroom illustration">
+          <div class="cloud cloud-a"></div>
+          <div class="cloud cloud-b"></div>
+          <div class="star star-a">★</div>
+          <div class="star star-b">★</div>
+          <div class="star star-c">★</div>
+          <div class="heart-pink">♥</div>
+
+          <div class="bunting"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="picture">You are<br />seen.<br /><small>You are safe.<br />You belong.</small><b>♥</b></div>
+
+          <div class="pillow"></div>
+          <div class="pillow pillow-two"></div>
+          <div class="slab"></div>
+          <div class="slab-edge"></div>
+          <div class="rainbow"><i></i><i></i><i></i><i></i></div>
+          <div class="cloud-toy"><span>⌣</span></div>
+          <div class="star-toy">★</div>
+          <div class="cube"><i></i><i></i><i></i><i></i></div>
+          <div class="rings"><i></i><i></i><i></i><i></i></div>
+          <div class="headphones"><i></i><i></i></div>
+          <div class="lamp"><i></i></div>
+          <div class="shelf"><i></i><i></i><i></i></div>
+          <div class="plant"><i></i><i></i><i></i><i></i><b></b></div>
+        </div>
+      </section>
+
+      <section class="features">
+        <article>
+          <div class="feature-icon brain">🧠<span>♥</span></div>
+          <div>
+            <h2>Understand<br />Your Senses</h2>
+            <p>Learn how your senses work<br />and why they matter.</p>
+          </div>
+        </article>
+        <article>
+          <div class="feature-icon tools"><i></i><i></i><i></i><b>▣</b></div>
+          <div>
+            <h2>Find<br />Calming Tools</h2>
+            <p>Discover sensory tools and<br />strategies that help.</p>
+          </div>
+        </article>
+        <article>
+          <div class="feature-icon calendar"><span>1</span><i></i><b>♥</b></div>
+          <div>
+            <h2>Build Everyday<br />Routines</h2>
+            <p>Create gentle routines that<br />bring comfort and confidence.</p>
+          </div>
+        </article>
+      </section>
+
+      <section class="welcome">
+        <span class="welcome-heart left">♡</span>
+        <div>
+          <h2><b>♥</b> You’re welcome here.</h2>
+          <p>Yourulles Sensory Help is for everyone—especially neurodivergent minds.<br />Take what helps. Leave what doesn’t. You know you best. <span>✦</span></p>
+        </div>
+        <span class="welcome-heart right">♡</span>
+      </section>
+
+      <section class="sparkle-app" data-section="app" hidden>
+        <div class="app-wrap">
+          <div class="app-brand-row">
+            <div class="app-brand">
+              <div class="sparkle-logo">✦</div>
+              <div><strong>Yourulles <span>✦</span></strong><b>SENSORY HELP &amp; MAGIC</b></div>
+            </div>
+            <button class="logo-button" id="changeLogoButton">Change Logo</button>
+            <input type="file" id="logoUpload" accept="image/*" hidden />
+          </div>
+
+          <a class="sparkly-banner" href="#">✦ Pink, sparkly sensory magic for neurodivergent minds ✦</a>
+
+          <div class="app-greeting">
+            <h1>Hello, Alex <span>💖</span></h1>
+            <p>Your sparkly safe space to regulate, communicate, and feel understood.</p>
+          </div>
+
+          <section class="tank-card">
+            <div class="tank-heading">
+              <h2><span>●</span> Sensory Tank Level</h2>
+              <strong id="tankLabel">Level 2 / 5 ✦ Sparkly &amp; Safe</strong>
+            </div>
+            <p>Tap to track how full your sensory cup feels right now:</p>
+            <div class="tank-levels" role="group" aria-label="Sensory tank level">
+              <button data-level="1">1</button>
+              <button class="selected" data-level="2">2</button>
+              <button data-level="3">3</button>
+              <button data-level="4">4</button>
+              <button data-level="5">5</button>
+            </div>
+            <p class="sense-question">How do your senses feel right now?</p>
+            <div class="mood-row" role="group" aria-label="Mood">
+              <button data-mood="Calm"><span>◒</span> Calm</button>
+              <button class="selected" data-mood="Sparkly"><span>✦</span> Sparkly</button>
+              <button data-mood="Joyful"><span>♥</span> Joyful</button>
+              <button data-mood="Focused"><span>●</span> Focused</button>
+              <button data-mood="Low Energy"><span>▭</span> Low Energy</button>
+            </div>
+          </section>
+
+          <button class="help-card" id="helpCard">
+            <span class="help-icon">✦</span>
+            <span><strong>Help Me Be Understood</strong><small>Full-screen visual emergency card for overload, quiet, or non-speaking moments.</small></span>
+            <b>›</b>
+          </button>
+
+          <h2 class="toolkit-title">Yourulles Sparkle Toolkit ✦</h2>
+          <div class="tool-grid">
+            <button class="tool-card" data-tool="Wonder Fidget">
+              <span class="tool-icon fingerprint">◎</span>
+              <strong>Wonder Fidget</strong>
+              <small>Pop, slide, swirl &amp; sparkly haptic sensory feedback.</small>
+            </button>
+            <button class="tool-card" data-tool="Wonder Window">
+              <span class="tool-icon planet">◉</span>
+              <strong>Wonder Window</strong>
+              <small>Glowing visual breath ring &amp; relaxing color scenes.</small>
+            </button>
+            <button class="tool-card" data-tool="Calm Words">
+              <span class="tool-icon words">●●</span>
+              <strong>Calm Words</strong>
+              <small>Gentle phrases and visual cards to help you communicate.</small>
+            </button>
+            <button class="tool-card" data-tool="Happy Heart">
+              <span class="tool-icon heart">♥</span>
+              <strong>Happy Heart</strong>
+              <small>Choose a cozy feeling and add it to your day.</small>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script src="./script.js"></script>
+  </body>
+</html>
