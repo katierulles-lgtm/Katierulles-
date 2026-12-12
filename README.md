@@ -22,4 +22,14 @@ or paid service. GitHub Pages is configured to deploy from the `main` branch roo
 The published site is available at
 `https://katierulles-lgtm.github.io/Katierulles-/`. The Contact section links to
 `katierulles@gmail.com`.
+
+## Support features
+
+The support hub in `support.html` provides guided, on-page tools for Nubby
+prompts, immediate help, calm activities, feelings, communication cards,
+daily routines, sensory activities, caregiver resources, and privacy/safety
+information. It uses no backend or external AI service.
+
+A real Nubby AI connection would require a secure server-side service. API keys
+must not be placed in this repository or any browser JavaScript.
 no change 

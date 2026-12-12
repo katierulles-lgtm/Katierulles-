@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Support Hub — Yourulles Sensory Help</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body class="support-page">
+    <header class="header support-header">
+      <a class="brand" href="./index.html" aria-label="Yourulles home">
+        <span class="brand-name">Yourulles</span>
+        <span class="brand-sub"><b>✦</b> Sensory Help <b>✦</b></span>
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="./index.html">Home</a>
+        <a href="#nubby">Meet Nubby</a>
+        <a href="#help-now">I Need Help</a>
+        <a href="#calm">My Calm Corner</a>
+        <a href="#feelings">Feelings</a>
+        <a href="#cards">Communication Cards</a>
+        <a href="#routines">Routines</a>
+        <a href="#activities">Activities</a>
+        <a href="#resources">Caregiver Center</a>
+        <a href="./my-own-connect.html">Shop</a>
+      </nav>
+      <a class="support-button emergency-nav" href="#help-now">I NEED HELP RIGHT NOW</a>
+      <button class="menu-button" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+    </header>
+
+    <main>
+      <section class="support-hero" aria-labelledby="support-title">
+        <div>
+          <span class="support-kicker">YOURULLES SENSORY HELP</span>
+          <h1 id="support-title">Where Everyone Belongs.</h1>
+          <p>Choose only what feels helpful. You can pause, skip, or come back at any time.</p>
+        </div>
+        <a class="help-now-main" href="#help-now">I NEED HELP RIGHT NOW <span>→</span></a>
+      </section>
+
+      <section class="nubby-section" id="nubby" aria-labelledby="nubby-heading">
+        <div class="nubby-companion" aria-label="Nubby, a blue and purple caterpillar companion">
+          <svg viewBox="0 0 360 220" role="img" aria-labelledby="nubby-title">
+            <title id="nubby-title">Nubby, the original blue and purple caterpillar</title>
+            <path d="M37 183c54 9 217 10 286-3" fill="none" stroke="#a9c77b" stroke-width="8" stroke-linecap="round"/>
+            <ellipse cx="76" cy="142" rx="43" ry="38" fill="#58b9f4" stroke="#2579b6" stroke-width="5"/>
+            <ellipse cx="139" cy="148" rx="43" ry="39" fill="#55b5ef" stroke="#2579b6" stroke-width="5"/>
+            <ellipse cx="205" cy="148" rx="45" ry="40" fill="#54b8f1" stroke="#2579b6" stroke-width="5"/>
+            <circle cx="266" cy="117" r="52" fill="#55b9f3" stroke="#2579b6" stroke-width="5"/>
+            <circle cx="64" cy="133" r="11" fill="#9a68d2"/><circle cx="91" cy="156" r="9" fill="#9a68d2"/>
+            <circle cx="128" cy="138" r="11" fill="#9a68d2"/><circle cx="151" cy="160" r="9" fill="#9a68d2"/>
+            <circle cx="194" cy="135" r="11" fill="#9a68d2"/><circle cx="216" cy="158" r="9" fill="#9a68d2"/>
+            <path d="m248 66 3-24m32 25 12-20" stroke="#2579b6" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="251" cy="39" r="7" fill="#9a68d2"/><circle cx="296" cy="39" r="7" fill="#9a68d2"/>
+            <ellipse cx="249" cy="109" rx="13" ry="17" fill="#fff"/><ellipse cx="284" cy="107" rx="13" ry="17" fill="#fff"/>
+            <circle cx="253" cy="113" r="7" fill="#283453"/><circle cx="281" cy="111" r="7" fill="#283453"/>
+            <circle cx="229" cy="132" r="9" fill="#f49ab6" opacity=".8"/><circle cx="301" cy="131" r="9" fill="#f49ab6" opacity=".8"/>
+            <path d="M258 139q9 7 17-1" fill="none" stroke="#2579b6" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="nubby-copy">
+          <span class="support-kicker">MEET NUBBY</span>
+          <h2 id="nubby-heading">Hi, friend! Welcome to Yourulles Sensory Help.</h2>
+          <p class="nubby-greeting">There's a place for everyone here!</p>
+          <div class="nubby-options" aria-label="Choose a Nubby prompt">
+            <button type="button" data-nubby="overwhelmed">I feel overwhelmed</button>
+            <button type="button" data-nubby="calm">Help me calm down</button>
+            <button type="button" data-nubby="words">I need help finding words</button>
+            <button type="button" data-nubby="routine">Help me with a routine</button>
+          </div>
+          <p id="nubbyResponse" class="nubby-response" role="status" aria-live="polite">Choose a prompt. Nubby will share one small next step.</p>
+          <p class="nubby-safety">Nubby is a guided support companion, not a therapist or emergency service. If you may be in immediate danger, contact a trusted person or local emergency support.</p>
+        </div>
+      </section>
+
+      <section class="help-now" id="help-now" aria-labelledby="help-now-heading">
+        <div class="section-heading"><span>♥</span><p>Right now is enough</p><h2 id="help-now-heading">What do you need?</h2></div>
+        <div class="help-options">
+          <button data-help="A quiet place can mean dimming lights, using headphones, or moving somewhere familiar. Would you like to open My Calm Corner?">I need a quiet place</button>
+          <button data-help="Take a breath. You do not need to solve everything at once. One slower breath and one small step are enough.">I feel overwhelmed</button>
+          <button data-help="A break is allowed. Step away if you can, pause extra demands, and come back when you are ready.">I need a break</button>
+          <button data-help="You do not need to explain in a difficult way. Try a communication card, picture, gesture, or short phrase.">I need help communicating</button>
+          <button data-help="Choose someone you trust and tell them: “I need support right now.” Use a call, text, card, or another familiar way.">I need someone I trust</button>
+          <button data-help="Try a slow breath: breathe in gently for 3, hold for 1, and breathe out for 5. Stop if it feels uncomfortable.">Help me calm down</button>
+        </div>
+        <p id="helpResponse" class="help-response" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="calm-section" id="calm" aria-labelledby="calm-heading">
+        <div class="section-heading"><span>♡</span><p>No pressure</p><h2 id="calm-heading">My Calm Corner</h2></div>
+        <div class="calm-grid">
+          <article><span class="calm-icon">◉</span><h3>Breathing</h3><p>Follow a soft, optional rhythm: in for 3, out for 5.</p><button class="calm-button" data-calm="Breathe in gently for 3 counts. Breathe out slowly for 5 counts. Repeat twice, or stop whenever you need.">Start breathing</button></article>
+          <article><span class="calm-icon">5</span><h3>Grounding</h3><p>Notice five things you can see and one thing that feels steady.</p><button class="calm-button" data-calm="Name five things you can see, four things you can feel, and three things you can hear.">Try grounding</button></article>
+          <article><span class="calm-icon">☁</span><h3>Quiet activity</h3><p>Try looking at a calming image, drawing, or listening to familiar sounds.</p><button class="calm-button" data-calm="Choose one quiet activity: draw a small shape, hold a favorite texture, or listen to a familiar sound.">Choose quietly</button></article>
+        </div>
+        <p id="calmResponse" class="calm-response" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="feelings-section" id="feelings" aria-labelledby="feelings-heading">
+        <div class="section-heading"><span>✦</span><p>A gentle check-in</p><h2 id="feelings-heading">How do you feel?</h2></div>
+        <div class="feeling-options" role="group" aria-label="Choose how you feel">
+          <button data-feeling="Happy">☺<span>Happy</span></button>
+          <button data-feeling="Sad">☁<span>Sad</span></button>
+          <button data-feeling="Worried">?<span>Worried</span></button>
+          <button data-feeling="Frustrated">〰<span>Frustrated</span></button>
+          <button data-feeling="Overwhelmed">•••<span>Overwhelmed</span></button>
+          <button data-feeling="Excited">✦<span>Excited</span></button>
+          <button data-feeling="Tired">zZ<span>Tired</span></button>
+          <button data-feeling="Confused">◌<span>Confused</span></button>
+          <button data-feeling="Calm">○<span>Calm</span></button>
+          <button data-feeling="I don't know how I feel">♡<span>I don't know</span></button>
+        </div>
+        <p id="feelingResponse" class="feeling-response" role="status" aria-live="polite">You do not need to explain.</p>
+      </section>
+
+      <section class="cards-section" id="cards" aria-labelledby="cards-heading">
+        <div class="section-heading"><span>▣</span><p>Tap or print</p><h2 id="cards-heading">Communication Cards</h2></div>
+        <div class="communication-grid">
+          <button>I need quiet.</button><button>I need a break.</button><button>I need help.</button>
+          <button>Please give me space.</button><button>I don't understand.</button><button>I'm overwhelmed.</button>
+          <button>Can you explain that?</button><button>I need more time.</button><button>I'm happy!</button>
+          <button>I need someone I trust.</button><button>I need less noise.</button><button>I need a different activity.</button>
+        </div>
+        <button type="button" class="print-button" onclick="window.print()">Print communication cards</button>
+      </section>
+
+      <section class="routines-section" id="routines" aria-labelledby="routines-heading">
+        <div class="section-heading"><span>✓</span><p>One step at a time</p><h2 id="routines-heading">Daily Routines</h2></div>
+        <div class="routine-grid">
+          <article><h3>Morning</h3><label><input type="checkbox" /> Wake up</label><label><input type="checkbox" /> Wash or get dressed</label><label><input type="checkbox" /> Eat</label><label><input type="checkbox" /> Get ready</label></article>
+          <article><h3>School or Work</h3><label><input type="checkbox" /> Gather supplies</label><label><input type="checkbox" /> Take a break when needed</label><label><input type="checkbox" /> Check my schedule</label><label><input type="checkbox" /> Finish one task</label></article>
+          <article><h3>Afternoon</h3><label><input type="checkbox" /> Have some quiet time</label><label><input type="checkbox" /> Movement or fresh air</label><label><input type="checkbox" /> Snack</label><label><input type="checkbox" /> Choose one activity</label></article>
+          <article><h3>Evening &amp; Bedtime</h3><label><input type="checkbox" /> Have dinner</label><label><input type="checkbox" /> Self-care</label><label><input type="checkbox" /> Calm activity</label><label><input type="checkbox" /> Bedtime</label></article>
+        </div>
+      </section>
+
+      <section class="activities-section" id="activities" aria-labelledby="activities-heading">
+        <div class="section-heading"><span>✦</span><p>Simple ideas</p><h2 id="activities-heading">Sensory Activities</h2></div>
+        <div class="activity-grid">
+          <article><b>Touch</b><h3>Texture tray</h3><p>Use a few familiar fabrics or soft objects. Stop if touching feels uncomfortable.</p><small>Materials: fabric, tray • Supervision for small items</small></article>
+          <article><b>Sight</b><h3>Glowing breath ring</h3><p>Watch a slow visual cue or trace a gentle shape.</p><small>Supervision: lower brightness if needed</small></article>
+          <article><b>Sound</b><h3>Quiet sounds</h3><p>Listen to a familiar, gentle sound for a short time.</p><small>Materials: headphones optional • Keep volume low</small></article>
+          <article><b>Movement</b><h3>Pressure pause</h3><p>Press hands into a pillow or stretch slowly.</p><small>Adapt movement to comfort and safety</small></article>
+          <article><b>Relaxation</b><h3>Cozy reset</h3><p>Choose a comfortable seat, softer light, and fewer demands.</p><small>No specific posture or activity is required</small></article>
+          <article><b>Creativity</b><h3>One-line drawing</h3><p>Make a mark, line, or shape without needing to create something perfect.</p><small>Materials: paper, washable crayon</small></article>
+        </div>
+      </section>
+
+      <section class="resources-section" id="resources" aria-labelledby="resources-heading">
+        <div class="section-heading"><span>♡</span><p>Support with respect</p><h2 id="resources-heading">Parent &amp; Educator Center</h2></div>
+        <div class="resource-grid">
+          <article><h3>Notice, don't assume</h3><p>Ask what is happening, offer small choices, and follow the person's communication style.</p></article>
+          <article><h3>Reduce extra demands</h3><p>Lower noise, simplify language, allow extra processing time, and keep instructions short.</p></article>
+          <article><h3>Respect sensory needs</h3><p>Sensory preferences are individual. What feels calming for one person may feel uncomfortable for another.</p></article>
+          <article><h3>Make access predictable</h3><p>Use visual schedules, clear transitions, quiet spaces, and advance notice where possible.</p></article>
+        </div>
+        <p class="resource-note">This guidance is general support information, not diagnosis or a substitute for individualized professional care.</p>
+      </section>
+
+      <section class="privacy-section" id="privacy" aria-labelledby="privacy-heading">
+        <div>
+          <span class="support-kicker">PRIVACY &amp; SAFETY</span>
+          <h2 id="privacy-heading">Use Yourulles with confidence</h2>
+        </div>
+        <div>
+          <p>This static website does not send form choices to a server. Browser-saved routines or preferences stay on the device until cleared.</p>
+          <p>Nubby is currently a guided support interface with built-in responses, not a live AI connection. API keys must never be placed in this website code.</p>
+          <p>Use accessible navigation, readable text, keyboard controls, and clear choices. Nubby is not a therapist or emergency service.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="contact">
+      <h2>Get in touch</h2>
+      <p>Questions or ideas? We’d love to hear from you.</p>
+      <a class="contact-link" href="mailto:katierulles@gmail.com">katierulles@gmail.com</a>
+    </footer>
+    <script src="./support.js"></script>
+  </body>
+</html>

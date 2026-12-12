@@ -1453,3 +1453,176 @@ button { cursor: pointer; }
 @media (max-width:760px){
   .sparkle-app{min-height:calc(100vh - 82px);padding-top:16px}.app-wrap{padding:0 14px}.app-brand-row{align-items:flex-start}.sparkle-logo{width:52px;height:52px}.app-brand strong{font-size:19px}.app-brand b{font-size:10px}.logo-button{height:36px;padding:0 10px;font-size:11px}.sparkly-banner{font-size:11px}.app-greeting h1{font-size:31px}.app-greeting p{font-size:14px}.tank-card{padding:16px 12px}.tank-heading strong{font-size:10px}.tank-heading h2{font-size:16px}.tank-heading h2 span{width:34px;height:34px}.tank-levels button{height:48px}.mood-row{overflow-x:auto}.mood-row button{min-width:94px}.help-card strong{font-size:16px}.help-card small{font-size:10px}.tool-grid{grid-template-columns:1fr 1fr}.tool-card{height:150px;padding:12px}.tool-card strong{font-size:15px}.tool-card small{font-size:10px}
 }
+
+body.support-page { scroll-behavior:smooth; }
+.support-page .header,
+.support-header {
+  grid-template-columns:220px minmax(0,1fr) 220px;
+}
+.support-page .nav,
+.support-header .nav {
+  gap:10px;
+  overflow-x:auto;
+  justify-content:flex-start;
+  padding:0 8px;
+  scrollbar-width:none;
+}
+.support-page .nav::-webkit-scrollbar { display:none; }
+.support-page .nav a { font-size:12px;padding:0 4px; }
+.emergency-nav {
+  min-width:170px;
+  display:grid;
+  place-items:center;
+  text-decoration:none;
+  line-height:1.15;
+  text-align:center;
+  padding:8px 10px;
+  background:#d93d73;
+  border-radius:12px;
+  color:#fff;
+  font-weight:800;
+}
+.support-hero {
+  min-height:220px;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:center;
+  gap:24px;
+  padding:46px max(32px,calc((100% - 1080px) / 2));
+  background:linear-gradient(135deg,#fbe7ef,#fff5f8 56%,#ede7f7);
+}
+.support-kicker { color:#9a7291;font-size:11px;font-weight:800;letter-spacing:1.5px; }
+.support-hero h1 { margin:8px 0;color:#554284;font-size:48px;letter-spacing:-1.8px; }
+.support-hero p { margin:0;color:#686174;font-size:16px; }
+.help-now-main {
+  min-width:220px;
+  min-height:68px;
+  display:grid;
+  grid-template-columns:1fr 32px;
+  align-items:center;
+  border-radius:16px;
+  background:#d93d73;
+  color:#fff;
+  padding:12px 16px;
+  text-decoration:none;
+  font-size:16px;
+  font-weight:800;
+  box-shadow:0 10px 24px rgba(217,61,115,.16);
+}
+.help-now-main span { font-size:24px;text-align:right; }
+.nubby-section {
+  max-width:1080px;
+  min-height:300px;
+  display:grid;
+  grid-template-columns:330px 1fr;
+  align-items:center;
+  gap:28px;
+  margin:48px auto;
+  padding:24px;
+  border:1px solid #c9d9e8;
+  border-radius:24px;
+  background:linear-gradient(115deg,#eaf6ff,#fff5f8);
+}
+.nubby-companion svg { width:100%;display:block; }
+.nubby-copy h2 { margin:8px 0 4px;color:#554284;font-size:32px;line-height:1.1; }
+.nubby-greeting { margin:0 0 16px;color:#345b8b;font-size:18px;font-weight:800; }
+.nubby-options { display:grid;grid-template-columns:1fr 1fr;gap:8px; }
+.nubby-options button,
+.help-options button,
+.calm-button,
+.print-button {
+  min-height:44px;
+  border:1px solid #dfcddd;
+  border-radius:12px;
+  background:#fff;
+  color:#554284;
+  padding:9px 12px;
+  font:800 13px "Nunito",sans-serif;
+}
+.nubby-options button:hover,
+.nubby-options button:focus-visible,
+.help-options button:hover,
+.help-options button:focus-visible,
+.calm-button:hover,
+.calm-button:focus-visible,
+.feeling-options button:hover,
+.feeling-options button:focus-visible,
+.communication-grid button:hover,
+.communication-grid button:focus-visible { outline:3px solid rgba(237,91,139,.25);outline-offset:2px; }
+.nubby-response,
+.help-response,
+.calm-response,
+.feeling-response { min-height:22px;margin:14px 0 0;color:#554284;font-size:13px;line-height:1.5; }
+.nubby-safety { margin:10px 0 0;color:#81748a;font-size:11px;line-height:1.45; }
+.help-now,
+.calm-section,
+.feelings-section,
+.cards-section,
+.routines-section,
+.activities-section,
+.resources-section { padding:58px 24px;border-top:1px solid #eee8ef; }
+.help-now { background:#fff4f7; }
+.help-options { max-width:1080px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:12px; }
+.help-options button { min-height:82px;border:2px solid #ef9ab5;background:#fff;color:#d93d73;font-size:15px; }
+.calm-grid,
+.resource-grid,
+.routine-grid,
+.activity-grid { max-width:1080px;margin:0 auto;display:grid;gap:16px; }
+.calm-grid { grid-template-columns:repeat(3,1fr); }
+.calm-grid article,
+.routine-grid article,
+.resource-grid article,
+.activity-grid article { border:1px solid #eee1e9;border-radius:16px;background:#fff;padding:22px;box-shadow:0 8px 22px rgba(99,70,95,.05); }
+.calm-icon { width:46px;height:46px;display:grid;place-items:center;border-radius:50%;background:#fff0f5;color:#ed718e;font-size:20px;font-weight:800; }
+.calm-grid h3,.routine-grid h3,.resource-grid h3,.activity-grid h3 { margin:12px 0 7px;color:#554284; }
+.calm-grid p,.resource-grid p,.activity-grid p { margin:0 0 14px;color:#686174;font-size:13px;line-height:1.55; }
+.calm-button { color:#d93d73; }
+.feelings-section { background:#faf7fd; }
+.feeling-options { max-width:900px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:10px; }
+.feeling-options button { min-height:104px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;border:1px solid #e5d7e2;border-radius:16px;background:#fff;color:#74608d;font-size:20px;font-weight:800; }
+.feeling-options button span { color:#554284;font-size:12px; }
+.feeling-options button.selected { border:2px solid #ed718e;background:#fff0f5;color:#d93d73; }
+.feeling-response { max-width:900px;margin:14px auto 0;text-align:center; }
+.communication-grid { max-width:900px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:10px; }
+.communication-grid button { min-height:100px;border:2px solid #efb1c6;border-radius:16px;background:#fff8fa;color:#554284;padding:14px;font:800 16px "Nunito",sans-serif; }
+.print-button { display:block;margin:18px auto 0;padding:0 18px;background:#554284;border:0;color:#fff; }
+.routines-section { background:#fffafa; }
+.routine-grid { grid-template-columns:repeat(4,1fr); }
+.routine-grid label { min-height:38px;display:flex;align-items:center;gap:8px;border-top:1px solid #eee6ec;color:#62596c;font-size:12px; }
+.routine-grid input { width:17px;height:17px;accent-color:#ed718e; }
+.activities-section { background:#fff; }
+.activity-grid { grid-template-columns:repeat(3,1fr); }
+.activity-grid article b { color:#bd7894;font-size:10px;letter-spacing:1px;text-transform:uppercase; }
+.activity-grid small { display:block;color:#81748a;font-size:10px;line-height:1.45; }
+.resources-section { background:#f7f4fb; }
+.resource-grid { grid-template-columns:repeat(2,1fr); }
+.resource-note { max-width:1080px;margin:14px auto 0;color:#81748a;font-size:12px;text-align:center; }
+.privacy-section { max-width:1080px;margin:48px auto;display:grid;grid-template-columns:38% 62%;gap:28px;border:1px solid #e8dce7;border-radius:20px;background:#fff8fa;padding:30px; }
+.privacy-section h2 { margin:8px 0 0;color:#554284;font-size:28px; }
+.privacy-section p { margin:0 0 10px;color:#686174;font-size:13px;line-height:1.55; }
+@media print {
+  .support-header,.support-hero,.nubby-section,.help-now,.calm-section,.feelings-section,.routines-section,.activities-section,.resources-section,.privacy-section,.contact { display:none !important; }
+  .cards-section { border:0;padding:12px; }
+  .print-button { display:none; }
+  .communication-grid { gap:6px; }
+  .communication-grid button { border:2px solid #333;break-inside:avoid; }
+}
+@media (max-width:760px) {
+  .support-page .header { grid-template-columns:1fr auto; }
+  .support-page .nav { display:none; }
+  .support-page .emergency-nav { display:none; }
+  .support-hero { grid-template-columns:1fr;padding:38px 20px; }
+  .support-hero h1 { font-size:38px; }
+  .help-now-main { min-width:0;width:100%; }
+  .nubby-section { margin:28px 16px;grid-template-columns:1fr;padding:18px; }
+  .nubby-companion { max-width:280px;margin:0 auto; }
+  .nubby-copy h2 { font-size:26px; }
+  .nubby-options,.help-options { grid-template-columns:1fr; }
+  .help-now,.calm-section,.feelings-section,.cards-section,.routines-section,.activities-section,.resources-section { padding:44px 16px; }
+  .calm-grid,.routine-grid,.activity-grid { grid-template-columns:1fr; }
+  .feeling-options { grid-template-columns:repeat(2,1fr); }
+  .communication-grid { grid-template-columns:1fr 1fr; }
+  .communication-grid button { min-height:88px;font-size:14px; }
+  .resource-grid { grid-template-columns:1fr; }
+  .privacy-section { margin:36px 16px;grid-template-columns:1fr;padding:22px 16px; }
+}
