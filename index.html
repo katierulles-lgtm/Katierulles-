@@ -21,7 +21,7 @@
         <a href="./support.html#nubby">Meet Nubby</a>
         <a href="./support.html#help-now">I Need Help</a>
         <a href="./support.html#calm">My Calm Corner</a>
-        <a href="./feelings-diary.html">Feelings Diary</a>
+        <a href="#feelings-diary">Feelings Diary</a>
         <a href="./support.html#cards">Communication Cards</a>
         <a href="./support.html#routines">Daily Routines</a>
         <a href="./support.html#activities">Sensory Activities</a>
@@ -94,6 +94,53 @@
             <p>Create gentle routines that<br />bring comfort and confidence.</p>
           </div>
         </article>
+      </section>
+
+      <section class="feelings-diary-section" id="feelings-diary" aria-labelledby="homepage-diary-title">
+        <div class="section-heading">
+          <span>✦</span>
+          <p>A moment for you</p>
+          <h2 id="homepage-diary-title">My Feelings Diary</h2>
+        </div>
+        <div class="diary-main">
+          <div class="diary-date-panel">
+            <p>Write at the beginning of your day and come back in the evening. A few words are enough.</p>
+            <label class="diary-date-field" for="diaryDate">
+              Choose a day
+              <input id="diaryDate" type="date" />
+            </label>
+          </div>
+
+          <div class="diary-entry-grid">
+            <form class="diary-entry diary-entry-morning" id="morningDiaryForm">
+              <h2>Beginning of the day</h2>
+              <p>How are you feeling as your day begins? What might you need today?</p>
+              <label for="morningFeeling">My morning thoughts</label>
+              <textarea id="morningFeeling" name="morningFeeling" maxlength="2000" rows="6" placeholder="I feel… I might need…"></textarea>
+              <button type="submit">Save morning entry</button>
+              <p class="diary-save-status" id="morningDiaryStatus" role="status" aria-live="polite"></p>
+            </form>
+
+            <form class="diary-entry diary-entry-evening" id="eveningDiaryForm">
+              <h2>End of the day</h2>
+              <p>How are you feeling now? What would you like to remember about today?</p>
+              <label for="eveningFeeling">My evening thoughts</label>
+              <textarea id="eveningFeeling" name="eveningFeeling" maxlength="2000" rows="6" placeholder="Today I felt… Something that helped was…"></textarea>
+              <button type="submit">Save evening entry</button>
+              <p class="diary-save-status" id="eveningDiaryStatus" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+
+          <p class="diary-privacy-note">Your diary is saved only in this browser on this device. It is not sent to a server. Other people who use this device may be able to see it.</p>
+
+          <section class="diary-history" aria-labelledby="homepage-diary-history-title">
+            <h2 id="homepage-diary-history-title">Your diary days</h2>
+            <p>Choose a saved day to read or update your entries.</p>
+            <p class="diary-history-empty" id="diaryHistoryEmpty">Your saved days will appear here.</p>
+            <ul class="diary-history-list" id="diaryHistory" aria-label="Saved diary days"></ul>
+          </section>
+          <a class="diary-page-link" href="./feelings-diary.html">Open the diary in its own page <span aria-hidden="true">→</span></a>
+        </div>
       </section>
 
       <section class="client-checkin" id="client-checkin" aria-labelledby="checkin-title">
@@ -443,5 +490,6 @@
     </main>
     <script src="./nubby.js"></script>
     <script src="./script.js"></script>
+    <script type="module" src="./diary.js"></script>
   </body>
 </html>

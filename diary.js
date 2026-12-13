@@ -120,19 +120,21 @@ document.querySelector("#eveningDiaryForm").addEventListener("submit", (event) =
   saveDiaryEntry("evening", eveningInput, eveningStatus);
 });
 
-const menuButton = document.querySelector(".menu-button");
 const header = document.querySelector(".support-header");
-menuButton.addEventListener("click", () => {
-  const isOpen = header.classList.toggle("menu-open");
-  menuButton.setAttribute("aria-expanded", String(isOpen));
-  menuButton.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
-});
-header.querySelectorAll(".nav a").forEach((link) => {
-  link.addEventListener("click", () => {
-    header.classList.remove("menu-open");
-    menuButton.setAttribute("aria-expanded", "false");
-    menuButton.setAttribute("aria-label", "Open menu");
+const menuButton = header?.querySelector(".menu-button");
+if (header && menuButton) {
+  menuButton.addEventListener("click", () => {
+    const isOpen = header.classList.toggle("menu-open");
+    menuButton.setAttribute("aria-expanded", String(isOpen));
+    menuButton.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
   });
-});
+  header.querySelectorAll(".nav a").forEach((link) => {
+    link.addEventListener("click", () => {
+      header.classList.remove("menu-open");
+      menuButton.setAttribute("aria-expanded", "false");
+      menuButton.setAttribute("aria-label", "Open menu");
+    });
+  });
+}
 
 loadSelectedDay();

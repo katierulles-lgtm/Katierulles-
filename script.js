@@ -1,4 +1,4 @@
-const homeSections = [...document.querySelectorAll(".hero, .features, .client-checkin, .comfort-profile, .comfort, .safe-circle, .welcome, .contact")];
+const homeSections = [...document.querySelectorAll(".hero, .features, .feelings-diary-section, .client-checkin, .comfort-profile, .comfort, .safe-circle, .welcome, .contact")];
 const appSection = document.querySelector(".sparkle-app");
 const navLinks = [...document.querySelectorAll("[data-page]")];
 

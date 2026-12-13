@@ -1707,6 +1707,23 @@ body.support-page { scroll-behavior:smooth; }
 }
 .diary-history-list button[aria-current="date"] { border-color:#d94d78;background:#fff0f5; }
 .diary-history-empty { color:#81748a;font-size:13px; }
+.feelings-diary-section { border-top:1px solid #eee8ef;background:#faf7fd; }
+.diary-page-link {
+  width:fit-content;
+  min-height:44px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin:22px auto 0;
+  border:1px solid #d8c9dd;
+  border-radius:12px;
+  background:#fff;
+  color:#554284;
+  padding:10px 16px;
+  text-decoration:none;
+  font-size:14px;
+  font-weight:800;
+}
 .communication-grid { max-width:900px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:10px; }
 .communication-grid button { min-height:100px;border:2px solid #efb1c6;border-radius:16px;background:#fff8fa;color:#554284;padding:14px;font:800 16px "Nunito",sans-serif; }
 .communication-grid button.selected { border-color:#d94d78;background:#ffeaf1;box-shadow:0 0 0 2px rgba(217,77,120,.16); }
