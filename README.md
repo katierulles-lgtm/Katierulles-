@@ -17,7 +17,7 @@ Then visit `http://localhost:8000`.
 ## GitHub Pages
 
 This site uses plain HTML, CSS, and JavaScript and does not require a build step
-or paid service. GitHub Pages is configured to deploy from the `main` branch root.
+or paid service. GitHub Pages is configured to deploy from the `gh-pages` branch root.
 
 The published site is available at
 `https://katierulles-lgtm.github.io/Katierulles-/`. The Contact section links to
