@@ -26,9 +26,10 @@ The published site is available at
 ## Support features
 
 The support hub in `support.html` provides guided, on-page tools for Nubby
-prompts, immediate help, calm activities, feelings, communication cards,
-daily routines, sensory activities, caregiver resources, and privacy/safety
-information. It uses no backend or external AI service.
+prompts and typed self-care messages, immediate help, calm activities, feelings,
+communication cards, daily routines, sensory activities, caregiver resources,
+and privacy/safety information. Nubby uses built-in offline responses; messages
+are not sent to a backend or saved.
 
 A real Nubby AI connection would require a secure server-side service. API keys
 must not be placed in this repository or any browser JavaScript.

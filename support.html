@@ -62,15 +62,21 @@
         <div class="nubby-copy">
           <span class="support-kicker">MEET NUBBY</span>
           <h2 id="nubby-heading">Hi, friend! Welcome to Yourulles Sensory Help.</h2>
-          <p class="nubby-greeting">There's a place for everyone here!</p>
+          <p class="nubby-greeting">I’m your offline self-care companion. Pick a prompt or tell me what feels hard.</p>
           <div class="nubby-options" aria-label="Choose a Nubby prompt">
             <button type="button" data-nubby="overwhelmed">I feel overwhelmed</button>
             <button type="button" data-nubby="calm">Help me calm down</button>
             <button type="button" data-nubby="words">I need help finding words</button>
             <button type="button" data-nubby="routine">Help me with a routine</button>
           </div>
-          <p id="nubbyResponse" class="nubby-response" role="status" aria-live="polite">Choose a prompt. Nubby will share one small next step.</p>
-          <p class="nubby-safety">Nubby is a guided support companion, not a therapist or emergency service. If you may be in immediate danger, contact a trusted person or local emergency support.</p>
+          <form class="nubby-form" data-nubby-form>
+            <label class="visually-hidden" for="supportNubbyMessage">Tell Nubby what you need</label>
+            <input id="supportNubbyMessage" name="message" maxlength="240" autocomplete="off" placeholder="Or type how you’re feeling…" />
+            <button type="submit">Ask Nubby</button>
+          </form>
+          <p id="nubbyResponse" class="nubby-response" data-nubby-response role="status" aria-live="polite">Choose a prompt or share a little about how you feel.</p>
+          <p class="nubby-safety">Nubby uses built-in guidance, not live AI. Messages stay on this page and aren’t sent or saved. Nubby is not a therapist or emergency service.</p>
+          <p class="nubby-safety">If you may be in immediate danger, contact a trusted person or local emergency support.</p>
         </div>
       </section>
 
@@ -122,6 +128,7 @@
           <button>Can you explain that?</button><button>I need more time.</button><button>I'm happy!</button>
           <button>I need someone I trust.</button><button>I need less noise.</button><button>I need a different activity.</button>
         </div>
+        <p id="communicationStatus" class="communication-status" role="status" aria-live="polite">Tap a card to select it and copy its message.</p>
         <button type="button" class="print-button" onclick="window.print()">Print communication cards</button>
       </section>
 
@@ -133,6 +140,7 @@
           <article><h3>Afternoon</h3><label><input type="checkbox" /> Have some quiet time</label><label><input type="checkbox" /> Movement or fresh air</label><label><input type="checkbox" /> Snack</label><label><input type="checkbox" /> Choose one activity</label></article>
           <article><h3>Evening &amp; Bedtime</h3><label><input type="checkbox" /> Have dinner</label><label><input type="checkbox" /> Self-care</label><label><input type="checkbox" /> Calm activity</label><label><input type="checkbox" /> Bedtime</label></article>
         </div>
+        <p id="routineStatus" class="routine-status" role="status" aria-live="polite">Your checked steps are saved only in this browser.</p>
       </section>
 
       <section class="activities-section" id="activities" aria-labelledby="activities-heading">
@@ -164,7 +172,7 @@
           <h2 id="privacy-heading">Use Yourulles with confidence</h2>
         </div>
         <div>
-          <p>This static website does not send form choices to a server. Browser-saved routines or preferences stay on the device until cleared.</p>
+          <p>This static website does not send form choices to a server. Saved routines and preferences stay on this device until cleared.</p>
           <p>Nubby is currently a guided support interface with built-in responses, not a live AI connection. API keys must never be placed in this website code.</p>
           <p>Use accessible navigation, readable text, keyboard controls, and clear choices. Nubby is not a therapist or emergency service.</p>
         </div>
@@ -176,6 +184,7 @@
       <p>Questions or ideas? We’d love to hear from you.</p>
       <a class="contact-link" href="mailto:katierulles@gmail.com">katierulles@gmail.com</a>
     </footer>
+    <script src="./nubby.js"></script>
     <script src="./support.js"></script>
   </body>
 </html>

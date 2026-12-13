@@ -1386,6 +1386,10 @@ button { cursor: pointer; }
   border-color: #ed8eab;
   background: #fff6f8;
 }
+.nubby-form { display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:12px; }
+.nubby-form input { width:100%;min-width:0;min-height:44px;border:1px solid #c8d8e9;border-radius:12px;background:#fff;padding:0 12px;color:#345b8b;font:600 13px "Nunito",sans-serif; }
+.nubby-form input::placeholder { color:#81748a; }
+.nubby-form button { min-height:44px;border:0;border-radius:12px;background:#345b8b;color:#fff;padding:0 14px;font:800 13px "Nunito",sans-serif; }
 .nubby-content .nubby-reply {
   min-height: 38px;
   margin: 13px 0 0;
@@ -1605,6 +1609,8 @@ body.support-page { scroll-behavior:smooth; }
 .feeling-response { max-width:900px;margin:14px auto 0;text-align:center; }
 .communication-grid { max-width:900px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:10px; }
 .communication-grid button { min-height:100px;border:2px solid #efb1c6;border-radius:16px;background:#fff8fa;color:#554284;padding:14px;font:800 16px "Nunito",sans-serif; }
+.communication-grid button.selected { border-color:#d94d78;background:#ffeaf1;box-shadow:0 0 0 2px rgba(217,77,120,.16); }
+.communication-status,.routine-status { min-height:22px;max-width:900px;margin:12px auto 0;color:#554284;font-size:13px;line-height:1.5;text-align:center; }
 .print-button { display:block;margin:18px auto 0;padding:0 18px;background:#554284;border:0;color:#fff; }
 .routines-section { background:#fffafa; }
 .routine-grid { grid-template-columns:repeat(4,1fr); }
@@ -1645,4 +1651,45 @@ body.support-page { scroll-behavior:smooth; }
   .communication-grid button { min-height:88px;font-size:14px; }
   .resource-grid { grid-template-columns:1fr; }
   .privacy-section { margin:36px 16px;grid-template-columns:1fr;padding:22px 16px; }
+}
+
+button,
+a[href],
+input[type="checkbox"],
+input[type="radio"],
+label { touch-action:manipulation; }
+button:focus-visible,
+a[href]:focus-visible,
+input:focus-visible,
+label:has(input:focus-visible) {
+  outline:3px solid rgba(237,91,139,.55);
+  outline-offset:3px;
+}
+.menu-button { width:44px;min-height:44px;align-items:center;justify-content:center; }
+.nubby-choices button,.nubby-options button { min-height:44px; }
+.history-actions button,.clear-profile,.logo-button,.modal-action { min-height:44px; }
+.modal-close { width:44px;min-height:44px; }
+.routine-grid label { min-height:48px; }
+.routine-grid input { width:22px;height:22px;flex:0 0 22px; }
+.visually-hidden {
+  position:absolute;
+  width:1px;
+  height:1px;
+  padding:0;
+  margin:-1px;
+  overflow:hidden;
+  clip:rect(0,0,0,0);
+  white-space:nowrap;
+  border:0;
+}
+@media (hover:none) {
+  button:active,
+  a[href]:active { transform:scale(.98); }
+}
+@media (prefers-reduced-motion:reduce) {
+  *,*::before,*::after { scroll-behavior:auto !important;transition-duration:.01ms !important;animation-duration:.01ms !important;animation-iteration-count:1 !important; }
+}
+@media (max-width:760px) {
+  .header .emergency-nav { display:none; }
+  .history-upload-button { min-height:44px; }
 }

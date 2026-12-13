@@ -22,6 +22,11 @@ navLinks.forEach((link) => {
   });
 });
 
+document.querySelector(".brand").addEventListener("click", (event) => {
+  event.preventDefault();
+  showPage("home");
+});
+
 document.querySelectorAll("[data-page-target]").forEach((button) => {
   button.addEventListener("click", () => showPage("app"));
 });
@@ -99,51 +104,111 @@ document.querySelector("#caregiverDailyForm").addEventListener("submit", (event)
   result.hidden = false;
 });
 
-const nubbyReplies = {
-  overwhelmed: "That sounds like a lot. If you can, find a quieter spot, lower the noise, and take your time. You don’t have to do everything at once.",
-  help: "It’s okay to ask for help. You could show someone you trust this page or point to one thing you need right now.",
-  okay: "I’m glad things feel okay right now. You can save this moment, or come back whenever you need a little support."
-};
+const appPreferencesKey = "yourulles-explore-preferences";
+const tankLabel = document.querySelector("#tankLabel");
+const levelNames = ["", "Extra Quiet", "Sparkly & Safe", "Calm & Awake", "Full & Wiggly", "Overload"];
+const tankButtons = [...document.querySelectorAll(".tank-levels button")];
+const moodButtons = [...document.querySelectorAll(".mood-row button")];
+const appPreferencesStatus = document.createElement("p");
+appPreferencesStatus.className = "visually-hidden";
+appPreferencesStatus.setAttribute("role", "status");
+appPreferencesStatus.setAttribute("aria-live", "polite");
+document.querySelector(".tank-card").appendChild(appPreferencesStatus);
 
-document.querySelectorAll("[data-nubby-reply]").forEach((button) => {
-  button.addEventListener("click", () => {
-    document.querySelector("#nubbyReply").textContent = nubbyReplies[button.dataset.nubbyReply];
+function updateSelectedButton(buttons, selectedButton) {
+  buttons.forEach((button) => {
+    const selected = button === selectedButton;
+    button.classList.toggle("selected", selected);
+    button.setAttribute("aria-pressed", String(selected));
   });
-});
+}
 
-document.querySelectorAll(".tank-levels button").forEach((button) => {
+updateSelectedButton(tankButtons, tankButtons.find((button) => button.classList.contains("selected")));
+updateSelectedButton(moodButtons, moodButtons.find((button) => button.classList.contains("selected")));
+
+function saveAppPreferences() {
+  const selectedLevel = document.querySelector(".tank-levels button.selected")?.dataset.level || "2";
+  const selectedMood = document.querySelector(".mood-row button.selected")?.dataset.mood || "Sparkly";
+  try {
+    localStorage.setItem(appPreferencesKey, JSON.stringify({ level: selectedLevel, mood: selectedMood }));
+    appPreferencesStatus.textContent = "Your sensory check-in is saved on this device.";
+  } catch {
+    appPreferencesStatus.textContent = "Your choice is selected, but couldn’t be saved on this device.";
+  }
+}
+
+try {
+  const savedPreferences = JSON.parse(localStorage.getItem(appPreferencesKey) || "{}");
+  const savedLevel = tankButtons.find((button) => button.dataset.level === savedPreferences.level);
+  const savedMood = moodButtons.find((button) => button.dataset.mood === savedPreferences.mood);
+  if (savedLevel) {
+    updateSelectedButton(tankButtons, savedLevel);
+    tankLabel.textContent = `Level ${savedLevel.dataset.level} / 5 ✦ ${levelNames[savedLevel.dataset.level]}`;
+  }
+  if (savedMood) updateSelectedButton(moodButtons, savedMood);
+} catch {
+  appPreferencesStatus.textContent = "We couldn’t load your saved sensory check-in.";
+}
+
+tankButtons.forEach((button) => {
   button.addEventListener("click", () => {
-    document.querySelectorAll(".tank-levels button").forEach((item) => item.classList.remove("selected"));
-    button.classList.add("selected");
+    updateSelectedButton(tankButtons, button);
     const level = button.dataset.level;
-    const names = ["", "Extra Quiet", "Sparkly & Safe", "Calm & Awake", "Full & Wiggly", "Overload"];
-    document.querySelector("#tankLabel").textContent = `Level ${level} / 5 ✦ ${names[level]}`;
+    tankLabel.textContent = `Level ${level} / 5 ✦ ${levelNames[level]}`;
+    saveAppPreferences();
   });
 });
 
-document.querySelectorAll(".mood-row button").forEach((button) => {
+moodButtons.forEach((button) => {
   button.addEventListener("click", () => {
-    document.querySelectorAll(".mood-row button").forEach((item) => item.classList.remove("selected"));
-    button.classList.add("selected");
+    updateSelectedButton(moodButtons, button);
+    saveAppPreferences();
   });
 });
 
 const modal = document.createElement("div");
 modal.className = "tool-modal";
-modal.innerHTML = '<div class="tool-modal-card"><button class="modal-close" aria-label="Close">×</button><span class="modal-spark">✦</span><h2></h2><p></p><button class="modal-action">Try it now</button></div>';
+modal.innerHTML = '<div class="tool-modal-card" role="dialog" aria-modal="true" aria-labelledby="toolModalTitle" aria-describedby="toolModalText"><button class="modal-close" aria-label="Close">×</button><span class="modal-spark" aria-hidden="true">✦</span><h2 id="toolModalTitle"></h2><p id="toolModalText"></p><button class="modal-action">Try it now</button></div>';
 document.body.appendChild(modal);
+let modalTrigger;
 
 function openModal(title, text, actionLabel = "Try it now") {
+  modalTrigger = document.activeElement;
   modal.querySelector("h2").textContent = title;
   modal.querySelector("p").textContent = text;
   modal.querySelector(".modal-action").textContent = actionLabel;
   modal.classList.add("open");
+  modal.querySelector(".modal-close").focus();
 }
 
-modal.querySelector(".modal-close").addEventListener("click", () => modal.classList.remove("open"));
-modal.querySelector(".modal-action").addEventListener("click", () => modal.classList.remove("open"));
+function closeModal() {
+  modal.classList.remove("open");
+  modalTrigger?.focus();
+}
+
+modal.querySelector(".modal-close").addEventListener("click", closeModal);
+modal.querySelector(".modal-action").addEventListener("click", closeModal);
 modal.addEventListener("click", (event) => {
-  if (event.target === modal) modal.classList.remove("open");
+  if (event.target === modal) closeModal();
+});
+document.addEventListener("keydown", (event) => {
+  if (!modal.classList.contains("open")) return;
+  if (event.key === "Escape") {
+    closeModal();
+    return;
+  }
+  if (event.key === "Tab") {
+    const focusable = [...modal.querySelectorAll("button:not([disabled])")];
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  }
 });
 
 document.querySelectorAll(".tool-card").forEach((card) => {
@@ -179,12 +244,14 @@ const header = document.querySelector(".header");
 menuButton.addEventListener("click", () => {
   const isOpen = header.classList.toggle("menu-open");
   menuButton.setAttribute("aria-expanded", String(isOpen));
+  menuButton.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
 });
 
 document.querySelectorAll(".nav a").forEach((link) => {
   link.addEventListener("click", () => {
     header.classList.remove("menu-open");
     menuButton.setAttribute("aria-expanded", "false");
+    menuButton.setAttribute("aria-label", "Open menu");
     if (!link.dataset.page && link.hash) {
       if (appSection.hidden === false) showPage("home");
       window.setTimeout(() => {
