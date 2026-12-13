@@ -31,6 +31,10 @@ communication cards, daily routines, sensory activities, caregiver resources,
 and privacy/safety information. Nubby uses built-in offline responses; messages
 are not sent to a backend or saved.
 
+A separate `feelings-diary.html` page lets people save morning and evening
+reflections by date. Diary entries are stored in the browser on the current
+device and are not sent to a server.
+
 A real Nubby AI connection would require a secure server-side service. API keys
 must not be placed in this repository or any browser JavaScript.
 no change 
