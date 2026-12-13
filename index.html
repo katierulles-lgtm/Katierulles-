@@ -415,6 +415,24 @@
               <small>Choose a cozy feeling and add it to your day.</small>
             </button>
           </div>
+
+          <section class="history-folder" id="historyFolder" aria-labelledby="history-title">
+            <div class="history-heading">
+              <div>
+                <span class="history-icon" aria-hidden="true">▣</span>
+                <div>
+                  <h2 id="history-title">My History Folder</h2>
+                  <p>Keep documents and files together on this device.</p>
+                </div>
+              </div>
+              <button type="button" class="history-upload-button" id="historyUploadButton">＋ Upload files</button>
+              <input type="file" id="historyUpload" multiple hidden />
+            </div>
+            <p class="history-status" id="historyStatus" role="status" aria-live="polite"></p>
+            <div class="history-empty" id="historyEmpty">No files yet. Your uploads will appear here.</div>
+            <ul class="history-list" id="historyList" aria-label="Uploaded history files"></ul>
+            <small class="history-privacy">Files stay in this browser and are not sent to a website server. Be mindful on shared devices.</small>
+          </section>
         </div>
       </section>
     </main>

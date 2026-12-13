@@ -207,4 +207,151 @@ logoUpload.addEventListener("change", () => {
   reader.readAsDataURL(file);
 });
 
+const historyUploadButton = document.querySelector("#historyUploadButton");
+const historyUpload = document.querySelector("#historyUpload");
+const historyList = document.querySelector("#historyList");
+const historyEmpty = document.querySelector("#historyEmpty");
+const historyStatus = document.querySelector("#historyStatus");
+const historyDbName = "yourulles-history";
+const historyStoreName = "files";
+let historyDb;
+
+function openHistoryDatabase() {
+  return new Promise((resolve, reject) => {
+    if (!("indexedDB" in window)) {
+      reject(new Error("This browser does not support local file storage."));
+      return;
+    }
+
+    const request = indexedDB.open(historyDbName, 1);
+    request.onupgradeneeded = () => {
+      const db = request.result;
+      if (!db.objectStoreNames.contains(historyStoreName)) {
+        db.createObjectStore(historyStoreName, { keyPath: "id", autoIncrement: true });
+      }
+    };
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error);
+  });
+}
+
+function formatFileSize(bytes) {
+  if (bytes < 1024) return `${bytes} bytes`;
+  if (bytes < 1024 * 1024) return `${Math.round(bytes / 1024)} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+}
+
+async function getHistoryFiles() {
+  const db = historyDb;
+  return new Promise((resolve, reject) => {
+    const request = db.transaction(historyStoreName, "readonly").objectStore(historyStoreName).getAll();
+    request.onsuccess = () => resolve(request.result.sort((a, b) => b.uploadedAt - a.uploadedAt));
+    request.onerror = () => reject(request.error);
+  });
+}
+
+async function renderHistory() {
+  try {
+    const files = await getHistoryFiles();
+    historyList.replaceChildren();
+    historyEmpty.hidden = files.length > 0;
+
+    files.forEach((file) => {
+      const item = document.createElement("li");
+      item.className = "history-item";
+
+      const details = document.createElement("div");
+      details.className = "history-file-details";
+      const name = document.createElement("strong");
+      name.textContent = file.name;
+      const meta = document.createElement("small");
+      const date = new Date(file.uploadedAt).toLocaleDateString(undefined, {
+        year: "numeric",
+        month: "short",
+        day: "numeric"
+      });
+      meta.textContent = `${formatFileSize(file.size)} · Added ${date}`;
+      details.append(name, meta);
+
+      const actions = document.createElement("div");
+      actions.className = "history-actions";
+      const openButton = document.createElement("button");
+      openButton.type = "button";
+      openButton.textContent = "Open";
+      openButton.addEventListener("click", () => {
+        const url = URL.createObjectURL(file.blob);
+        window.open(url, "_blank", "noopener");
+        window.setTimeout(() => URL.revokeObjectURL(url), 60000);
+      });
+
+      const deleteButton = document.createElement("button");
+      deleteButton.type = "button";
+      deleteButton.className = "history-delete";
+      deleteButton.textContent = "Delete";
+      deleteButton.addEventListener("click", () => deleteHistoryFile(file.id));
+      actions.append(openButton, deleteButton);
+      item.append(details, actions);
+      historyList.appendChild(item);
+    });
+  } catch {
+    historyStatus.textContent = "This browser could not open the history folder.";
+  }
+}
+
+async function addHistoryFiles(files) {
+  if (!historyDb) return;
+  const transaction = historyDb.transaction(historyStoreName, "readwrite");
+  const store = transaction.objectStore(historyStoreName);
+
+  [...files].forEach((file) => {
+    store.add({
+      name: file.name,
+      type: file.type,
+      size: file.size,
+      blob: file,
+      uploadedAt: Date.now()
+    });
+  });
+
+  return new Promise((resolve, reject) => {
+    transaction.oncomplete = () => resolve();
+    transaction.onerror = () => reject(transaction.error);
+  });
+}
+
+async function deleteHistoryFile(id) {
+  const transaction = historyDb.transaction(historyStoreName, "readwrite");
+  transaction.objectStore(historyStoreName).delete(id);
+  transaction.oncomplete = () => {
+    historyStatus.textContent = "The file was removed from your history folder.";
+    renderHistory();
+  };
+  transaction.onerror = () => {
+    historyStatus.textContent = "The file could not be removed.";
+  };
+}
+
+historyUploadButton.addEventListener("click", () => historyUpload.click());
+historyUpload.addEventListener("change", async () => {
+  if (!historyUpload.files.length) return;
+
+  try {
+    await addHistoryFiles(historyUpload.files);
+    historyStatus.textContent = `${historyUpload.files.length} ${historyUpload.files.length === 1 ? "file" : "files"} uploaded to My History Folder.`;
+    historyUpload.value = "";
+    await renderHistory();
+  } catch {
+    historyStatus.textContent = "The files could not be saved in this browser.";
+  }
+});
+
+openHistoryDatabase()
+  .then((db) => {
+    historyDb = db;
+    renderHistory();
+  })
+  .catch(() => {
+    historyStatus.textContent = "This browser could not open the history folder.";
+  });
+
 if (location.hash === "#explore") showPage("app");

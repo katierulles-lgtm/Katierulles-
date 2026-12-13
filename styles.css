@@ -1440,6 +1440,25 @@ button { cursor: pointer; }
 .tank-card .sense-question{margin:14px 0 9px}.mood-row{display:flex;gap:8px}.mood-row button{height:42px;border:1px solid #eadfe5;border-radius:13px;background:#fff;padding:0 12px;color:#625874;font:700 13px "Nunito";flex:1}.mood-row button span{margin-right:5px}.mood-row button.selected{border:2px solid #ec4d80;color:#d93d73;background:#fff5f8}
 .help-card { width:100%;height:94px;margin-top:22px;border:2px solid #ef5d91;border-radius:18px;background:#fff6f8;display:flex;align-items:center;text-align:left;color:#4e415f;padding:12px 18px;gap:14px }.help-icon{width:52px;height:52px;flex:0 0 52px;border-radius:50%;display:grid;place-items:center;background:#ed5685;color:#fff;font-size:24px}.help-card>span:nth-child(2){display:flex;flex-direction:column}.help-card strong{color:#d64278;font-size:20px}.help-card small{margin-top:4px;color:#776982;font-size:12px}.help-card>b{margin-left:auto;color:#ed4d82;font-size:34px}
 .toolkit-title{margin:24px 0 14px;color:#493d62;font-size:23px}.tool-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.tool-card{height:145px;border:1px solid #eadfe5;border-radius:16px;background:#fff;display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:16px 18px;color:#493d62}.tool-card strong{font-size:18px;margin:8px 0 4px}.tool-card small{color:#81778e;font-size:12px;line-height:1.35}.tool-icon{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:#fff0f5;border:1px solid #f1e2e7;color:#ed4d82;font-size:23px}.tool-icon.planet{color:#d34b76}.tool-icon.heart{color:#eda431;background:#fff8e9}
+.history-folder{margin-top:24px;border:1px solid #eadfe5;border-radius:16px;background:#fff;padding:18px}
+.history-heading,.history-heading>div{display:flex;align-items:center;justify-content:space-between}
+.history-heading>div{justify-content:flex-start;gap:10px}
+.history-heading h2{margin:0;color:#493d62;font-size:20px}
+.history-heading p{margin:3px 0 0;color:#81778e;font-size:12px}
+.history-icon{width:44px;height:44px;display:grid;place-items:center;border-radius:12px;background:#fff0f5;color:#ed4d82;font-size:20px}
+.history-upload-button{min-height:40px;border:0;border-radius:11px;background:#ed5685;color:#fff;padding:0 14px;font:800 13px "Nunito"}
+.history-status{min-height:0;margin:10px 0 0;color:#554284;font-size:12px}
+.history-status:not(:empty){margin-bottom:10px}
+.history-empty{border:1px dashed #e4d8e2;border-radius:12px;padding:22px;text-align:center;color:#81778e;font-size:13px}
+.history-list{list-style:none;margin:12px 0 0;padding:0}
+.history-item{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid #f1e8ee;padding:12px 2px}
+.history-file-details{min-width:0;display:flex;flex-direction:column}
+.history-file-details strong{max-width:360px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#493d62;font-size:13px}
+.history-file-details small{margin-top:3px;color:#81778e;font-size:11px}
+.history-actions{display:flex;gap:6px}
+.history-actions button{min-height:34px;border:1px solid #e5d7e2;border-radius:9px;background:#fff;padding:0 10px;color:#6c5a77;font:700 12px "Nunito"}
+.history-actions .history-delete{color:#a44b65}
+.history-privacy{display:block;margin-top:12px;color:#81778e;font-size:10px;line-height:1.4}
 
 [hidden] { display: none !important; }
 .tool-modal { position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:rgba(73,59,98,.28);opacity:0;pointer-events:none;transition:.2s }
@@ -1452,6 +1471,7 @@ button { cursor: pointer; }
 
 @media (max-width:760px){
   .sparkle-app{min-height:calc(100vh - 82px);padding-top:16px}.app-wrap{padding:0 14px}.app-brand-row{align-items:flex-start}.sparkle-logo{width:52px;height:52px}.app-brand strong{font-size:19px}.app-brand b{font-size:10px}.logo-button{height:36px;padding:0 10px;font-size:11px}.sparkly-banner{font-size:11px}.app-greeting h1{font-size:31px}.app-greeting p{font-size:14px}.tank-card{padding:16px 12px}.tank-heading strong{font-size:10px}.tank-heading h2{font-size:16px}.tank-heading h2 span{width:34px;height:34px}.tank-levels button{height:48px}.mood-row{overflow-x:auto}.mood-row button{min-width:94px}.help-card strong{font-size:16px}.help-card small{font-size:10px}.tool-grid{grid-template-columns:1fr 1fr}.tool-card{height:150px;padding:12px}.tool-card strong{font-size:15px}.tool-card small{font-size:10px}
+  .history-heading{align-items:flex-start;gap:10px}.history-heading h2{font-size:17px}.history-heading p{max-width:190px}.history-upload-button{min-height:38px;white-space:nowrap;padding:0 10px;font-size:11px}.history-file-details strong{max-width:180px}.history-item{align-items:flex-start}.history-actions{flex-direction:column}
 }
 
 body.support-page { scroll-behavior:smooth; }
