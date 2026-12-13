@@ -234,18 +234,18 @@
           <div class="nubby-content">
             <span class="safe-kicker">YOUR SENSORY BUDDY</span>
             <h3 id="nubby-title">Hi, I’m Nubby! <span>✦</span></h3>
-            <p>I’m your offline self-care buddy. What would help right now?</p>
-            <div class="nubby-choices" role="group" aria-label="Choose what to tell Nubby">
+            <p>I’m your offline self-care buddy. Write what you’re feeling or what would help.</p>
+            <form class="nubby-form" data-nubby-form>
+              <label class="visually-hidden" for="homeNubbyMessage">Tell Nubby what you need</label>
+              <textarea id="homeNubbyMessage" name="message" maxlength="240" rows="3" placeholder="Write how you’re feeling or what you need…" autocomplete="off"></textarea>
+              <button type="submit">Ask Nubby</button>
+            </form>
+            <div class="nubby-choices" role="group" aria-label="Optional Nubby prompts">
               <button type="button" data-nubby="overwhelmed">I feel overwhelmed</button>
               <button type="button" data-nubby="help">I need help</button>
               <button type="button" data-nubby="okay">I feel okay</button>
             </div>
-            <form class="nubby-form" data-nubby-form>
-              <label class="visually-hidden" for="homeNubbyMessage">Tell Nubby what you need</label>
-              <input id="homeNubbyMessage" name="message" maxlength="240" autocomplete="off" placeholder="Or type how you’re feeling…" />
-              <button type="submit">Ask Nubby</button>
-            </form>
-            <p class="nubby-reply" id="nubbyReply" data-nubby-response role="status" aria-live="polite">Choose a prompt or share a little about how you feel.</p>
+            <p class="nubby-reply" id="nubbyReply" data-nubby-response role="status" aria-live="polite">Write in the box above, or choose a prompt.</p>
             <small class="nubby-note">Nubby uses built-in guidance, not live AI. Messages stay on this page and aren’t sent or saved.</small>
           </div>
         </section>

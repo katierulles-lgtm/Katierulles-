@@ -24,7 +24,7 @@ function getNubbyResponse(input) {
   if (/\b(routine|first step|what next)\b/.test(message)) return nubbyGuidance.routine;
   if (/\b(help|support)\b/.test(message)) return nubbyGuidance.help;
   if (/\b(okay|good|fine|calm)\b/.test(message)) return nubbyGuidance.okay;
-  return "Thanks for telling me. I’m a small offline guide and don’t understand every message. You can choose a prompt below, or ask someone you trust what might help.";
+  return "Thanks for writing that. I’m a small offline guide and don’t understand every message. You can try a prompt below, or ask someone you trust what might help.";
 }
 
 document.querySelectorAll("[data-nubby-form]").forEach((form) => {

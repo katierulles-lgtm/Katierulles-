@@ -62,19 +62,19 @@
         <div class="nubby-copy">
           <span class="support-kicker">MEET NUBBY</span>
           <h2 id="nubby-heading">Hi, friend! Welcome to Yourulles Sensory Help.</h2>
-          <p class="nubby-greeting">I’m your offline self-care companion. Pick a prompt or tell me what feels hard.</p>
-          <div class="nubby-options" aria-label="Choose a Nubby prompt">
+          <p class="nubby-greeting">I’m your offline self-care companion. Write what feels hard or what you need.</p>
+          <form class="nubby-form" data-nubby-form>
+            <label class="visually-hidden" for="supportNubbyMessage">Tell Nubby what you need</label>
+            <textarea id="supportNubbyMessage" name="message" maxlength="240" rows="3" placeholder="Write how you’re feeling or what you need…" autocomplete="off"></textarea>
+            <button type="submit">Ask Nubby</button>
+          </form>
+          <div class="nubby-options" aria-label="Optional Nubby prompts">
             <button type="button" data-nubby="overwhelmed">I feel overwhelmed</button>
             <button type="button" data-nubby="calm">Help me calm down</button>
             <button type="button" data-nubby="words">I need help finding words</button>
             <button type="button" data-nubby="routine">Help me with a routine</button>
           </div>
-          <form class="nubby-form" data-nubby-form>
-            <label class="visually-hidden" for="supportNubbyMessage">Tell Nubby what you need</label>
-            <input id="supportNubbyMessage" name="message" maxlength="240" autocomplete="off" placeholder="Or type how you’re feeling…" />
-            <button type="submit">Ask Nubby</button>
-          </form>
-          <p id="nubbyResponse" class="nubby-response" data-nubby-response role="status" aria-live="polite">Choose a prompt or share a little about how you feel.</p>
+          <p id="nubbyResponse" class="nubby-response" data-nubby-response role="status" aria-live="polite">Write in the box above, or choose a prompt.</p>
           <p class="nubby-safety">Nubby uses built-in guidance, not live AI. Messages stay on this page and aren’t sent or saved. Nubby is not a therapist or emergency service.</p>
           <p class="nubby-safety">If you may be in immediate danger, contact a trusted person or local emergency support.</p>
         </div>
