@@ -1,7 +1,8 @@
-# Yourulles Sensory Help
+# Katie Rulles / Yourulles
 
-A welcoming, sensory-friendly website for neurodivergent people, with practical
-support, sensory tools, calming ideas, and flexible everyday routines.
+A welcoming home for Katie Rulles and Yourulles: a creative studio, sensory
+product showcase, and practical support hub for neurodivergent people and
+everyone who values sensory discovery and belonging.
 
 ## Run locally
 
@@ -23,13 +24,20 @@ The published site is available at
 `https://katierulles-lgtm.github.io/Katierulles-/`. The Contact section links to
 `katierulles@gmail.com`.
 
-## Support features
+## Website features
+
+The homepage introduces Yourulles products, Katie's creative studio, Nubby,
+future ideas, and the community. The product page lists Coconut Vanilla Dream
+Sand at $30 per jar and provides an email inquiry link; the site has no cart or
+online checkout. Availability is confirmed by email. Other products and Wonder
+World are future concepts, not available products or completed experiences.
 
 The support hub in `support.html` provides guided, on-page tools for Nubby
 prompts and typed self-care messages, immediate help, calm activities, feelings,
 communication cards, daily routines, sensory activities, caregiver resources,
 and privacy/safety information. Nubby uses built-in offline responses; messages
-are not sent to a backend or saved.
+are not sent to a backend or saved. Live AI would require a secure server-side
+integration.
 
 A separate `feelings-diary.html` page lets people save morning and evening
 reflections by date. Diary entries are stored in the browser on the current

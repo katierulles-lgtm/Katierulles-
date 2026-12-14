@@ -1,4 +1,4 @@
-const homeSections = [...document.querySelectorAll(".hero, .features, .feelings-diary-section, .client-checkin, .comfort-profile, .comfort, .safe-circle, .welcome, .contact")];
+const homeSections = [...document.querySelectorAll("main > section:not(.sparkle-app)")];
 const appSection = document.querySelector(".sparkle-app");
 const navLinks = [...document.querySelectorAll("[data-page]")];
 
@@ -168,21 +168,24 @@ moodButtons.forEach((button) => {
 
 const modal = document.createElement("div");
 modal.className = "tool-modal";
-modal.innerHTML = '<div class="tool-modal-card" role="dialog" aria-modal="true" aria-labelledby="toolModalTitle" aria-describedby="toolModalText"><button class="modal-close" aria-label="Close">×</button><span class="modal-spark" aria-hidden="true">✦</span><h2 id="toolModalTitle"></h2><p id="toolModalText"></p><button class="modal-action">Try it now</button></div>';
+modal.hidden = true;
+modal.innerHTML = '<div class="tool-modal-card" role="dialog" aria-modal="true" aria-labelledby="toolModalTitle" aria-describedby="toolModalText"><button class="modal-close" aria-label="Close">×</button><span class="modal-spark" aria-hidden="true">✦</span><h2 id="toolModalTitle"></h2><p id="toolModalText"></p><button class="modal-action">Close</button></div>';
 document.body.appendChild(modal);
 let modalTrigger;
 
-function openModal(title, text, actionLabel = "Try it now") {
+function openModal(title, text, actionLabel = "Close") {
   modalTrigger = document.activeElement;
   modal.querySelector("h2").textContent = title;
   modal.querySelector("p").textContent = text;
   modal.querySelector(".modal-action").textContent = actionLabel;
+  modal.hidden = false;
   modal.classList.add("open");
   modal.querySelector(".modal-close").focus();
 }
 
 function closeModal() {
   modal.classList.remove("open");
+  modal.hidden = true;
   modalTrigger?.focus();
 }
 
